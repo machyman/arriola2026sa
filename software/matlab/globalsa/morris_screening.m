@@ -48,7 +48,7 @@ function [mu_star, sigma, EE, h_fig] = morris_screening(f, p_nom, lb, ub, ...
 %   preliminary computational experiments."  Technometrics 33(2):161-174.
 %   Campolongo, F. et al. (2007). "An effective screening design."
 %   Environmental Modelling & Software 22(10):1509-1518.
-%   See also: SOBOL_JANSEN, LHS_SAMPLE, SALTELLI_SAMPLE
+%   See also: SOBOL_JANSEN, SOBOL_SAMPLE, LHS_SAMPLE, SALTELLI_SAMPLE
 
 %% --- Defaults ----------------------------------------------------------
 if nargin < 5 || isempty(n_traj),   n_traj   = 10; end

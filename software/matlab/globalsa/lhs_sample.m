@@ -1,7 +1,11 @@
 function X = lhs_sample(M, m, lb, ub, options)
 %LHS_SAMPLE  Latin hypercube sample in a rectangular parameter domain.
 %   Generates an M-by-m Latin hypercube design scaled to the box
-%   [lb(1),ub(1)] x ... x [lb(m),ub(m)].  Uses the Statistics Toolbox
+%   [lb(1),ub(1)] x ... x [lb(m),ub(m)].  The book's default sampler is
+%   SOBOL_SAMPLE; LHS is the alternative that Section 9.2.3 compares: it
+%   balances each parameter's range but not the joint boxes, so it removes
+%   the additive part of the sampling variance and not the interactions.
+%   Uses the Statistics Toolbox
 %   LHSDESIGN when available; falls back to a manual stratified random
 %   design otherwise.  Set rng(seed) before calling for reproducibility.
 %
@@ -39,7 +43,7 @@ function X = lhs_sample(M, m, lb, ub, options)
 %   in the analysis of output from a computer code."
 %   Technometrics 21(2):239-245.
 %
-%   See also: SALTELLI_SAMPLE, SOBOL_JANSEN, COMPUTE_PRCC
+%   See also: SOBOL_SAMPLE, SALTELLI_SAMPLE, SOBOL_JANSEN, COMPUTE_PRCC
 
 %% --- Defaults ----------------------------------------------------------
 if nargin < 5 || isempty(options), options = struct(); end

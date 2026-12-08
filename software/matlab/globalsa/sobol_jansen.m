@@ -52,7 +52,7 @@ function [S1, ST, CI_S1, CI_ST] = sobol_jansen(f, A, B, n_boot, alpha)
 %   model output." Computer Physics Communications 117:35-43.
 %   Saltelli, A. et al. (2002). "Making best use of model evaluations."
 %   Computer Physics Communications 145:280-297.
-%   See also: SALTELLI_SAMPLE, LHS_SAMPLE, MORRIS_SCREENING
+%   See also: SALTELLI_SAMPLE, SOBOL_SAMPLE, LHS_SAMPLE, MORRIS_SCREENING
 
 %% --- Defaults ----------------------------------------------------------
 if nargin < 4 || isempty(n_boot), n_boot = 0;    end

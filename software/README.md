@@ -28,7 +28,7 @@ and no data files. Click a badge to open one directly.
 
 ## MATLAB reference library
 
-Eighteen functions across four modules, with an automated test suite. Each function corresponds directly to a
+Nineteen functions across four modules, with an automated test suite. Each function corresponds directly to a
 concept or algorithm in the text.
 
 | Module | Contents |
@@ -36,7 +36,7 @@ concept or algorithm in the text.
 | [`software/matlab/core`](matlab/core/) | the sensitivity index, the Jacobian, the SIR model and its nominal parameters, tornado plots |
 | [`software/matlab/fse`](matlab/fse/) | the augmented forward sensitivity system, its Jacobian, time-dependent indices |
 | [`software/matlab/adjoint`](matlab/adjoint/) | the SIR adjoint right-hand side and the adjoint solve |
-| [`software/matlab/globalsa`](matlab/globalsa/) | LHS, PRCC, Saltelli sampling, the Jansen estimator, Morris screening |
+| [`software/matlab/globalsa`](matlab/globalsa/) | Scrambled Sobol' sampling (the default), Latin hypercube sampling, PRCC, Saltelli sampling, the Jansen estimator, Morris screening |
 | [`software/matlab/tests`](matlab/tests/) | the automated test suites for the four modules |
 
 ## Running the notebooks

@@ -13,7 +13,7 @@ function [prcc, pval] = compute_prcc(X, Y, param_names)
 %   [PRCC, PVAL] = COMPUTE_PRCC(X, Y, PARAM_NAMES) also prints a table.
 %
 %   Inputs:
-%       X           - M-by-m matrix of parameter samples (from LHS_SAMPLE)
+%       X           - M-by-m matrix of parameter samples (from SOBOL_SAMPLE)
 %       Y           - M-by-1 vector of model outputs
 %       param_names - (optional) m-element cell array of parameter names
 %                     for display.  If omitted, prints p1...pm.
@@ -27,6 +27,9 @@ function [prcc, pval] = compute_prcc(X, Y, param_names)
 %         Fallback: computes Spearman rank correlation (not partial).
 %       - PRCC values near ±1 indicate strong monotone influence.
 %       - |PRCC| > 0.5 with p < 0.05 is typically considered significant.
+%       - The t-test p-values treat the rows as independent; a scrambled
+%         Sobol' sample is not.  For a firm error bar, repeat under
+%         independent scrambles (Section 9.3).
 %       - Before using PRCC, verify monotonicity assumption with a
 %         scatter matrix: plotmatrix(X, Y).
 %
@@ -35,14 +38,14 @@ function [prcc, pval] = compute_prcc(X, Y, param_names)
 %       lb  = 0.5 * [p.c, p.beta, p.tau_R, p.tau_m];
 %       ub  = 2.0 * [p.c, p.beta, p.tau_R, p.tau_m];
 %       rng(42);
-%       X   = lhs_sample(500, 4, lb, ub);
-%       Y   = arrayfun(@(i) sir_R0(X(i,:)), 1:500)';
+%       X   = sobol_sample(512, 4, lb, ub);
+%       Y   = arrayfun(@(i) sir_R0(X(i,:)), 1:512)';
 %       [prcc, pval] = compute_prcc(X, Y, {'c','beta','tau_R','tau_m'});
 %
 %   Reference: Marino, S. et al. (2008). "A methodology for performing
 %   global uncertainty and sensitivity analysis in systems biology."
 %   Journal of Theoretical Biology 254(1):178-196.
-%   See also: LHS_SAMPLE, SOBOL_JANSEN, SALTELLI_SAMPLE
+%   See also: SOBOL_SAMPLE, LHS_SAMPLE, SOBOL_JANSEN, SALTELLI_SAMPLE
 
 %% --- Input validation --------------------------------------------------
 validateattributes(X, {'numeric'}, {'2d','nonempty','finite'}, ...

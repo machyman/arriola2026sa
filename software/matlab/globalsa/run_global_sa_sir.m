@@ -69,9 +69,9 @@ fprintf('Morris cost: %d model evaluations\n\n', n_morris*(4+1));
 %% PART 2: PRCC analysis
 %% -----------------------------------------------------------------------
 fprintf('--- Part 2: PRCC Analysis ---\n');
-M_prcc = 500;
-fprintf('Generating LHS sample (M=%d)...\n', M_prcc);
-X_prcc = lhs_sample(M_prcc, 4, lb, ub);
+M_prcc = 512;   % a power of two: the Sobol' net is balanced in blocks of 2^k
+fprintf('Generating scrambled Sobol'' sample (M=%d)...\n', M_prcc);
+X_prcc = sobol_sample(M_prcc, 4, lb, ub);
 
 fprintf('Evaluating model (%d runs)...\n', M_prcc);
 Y_prcc = zeros(M_prcc, 1);

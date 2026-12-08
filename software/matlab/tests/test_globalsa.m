@@ -1,5 +1,5 @@
 %TEST_GLOBALSA  Test suite for the global SA library.
-%   Tests lhs_sample, saltelli_sample, sobol_jansen, compute_prcc,
+%   Tests lhs_sample, sobol_sample, saltelli_sample, sobol_jansen, compute_prcc,
 %   and morris_screening against known analytical results.
 %
 %   Known analytical results used:
@@ -55,19 +55,45 @@ end
 n_pass=n_pass+1; fprintf('  T1.4 PASS: invalid bounds caught\n');
 
 %% ====================================================================
+%% BLOCK 1b: sobol_sample (the default sampler)
+%% ====================================================================
+fprintf('\nBlock 1b: sobol_sample...\n');
+
+%T1.5: output dimensions and bounds
+Xs = sobol_sample(128, 3, [0 0 0], [1 2 3]);
+assert(isequal(size(Xs), [128 3]), 'Output should be 128x3');
+assert(all(all(Xs >= 0)) && all(Xs(:,2) <= 2) && all(Xs(:,3) <= 3), 'Out of bounds');
+n_pass=n_pass+1; fprintf('  T1.5 PASS: output is 128x3 and within bounds\n');
+
+%T1.6: net property: the first two coordinates of 128 = 2^7 scrambled Sobol'
+%      points put exactly two points in every cell of an 8 x 8 grid
+Xu = sobol_sample(128, 3, zeros(1,3), ones(1,3));
+cell_ix = min(floor(Xu(:,1:2) * 8), 7);
+counts = accumarray(cell_ix * [8; 1] + 1, 1, [64 1]);
+assert(all(counts == 2), 'Net property violated: cell counts %d to %d', min(counts), max(counts));
+n_pass=n_pass+1; fprintf('  T1.6 PASS: two points in every 8x8 cell\n');
+
+%T1.7: a warning when M is not a power of two
+lastwarn('');
+sobol_sample(100, 2, [0 0], [1 1]);
+[~, wid] = lastwarn();
+assert(strcmp(wid, 'sobol_sample:NotPowerOfTwo'), 'Expected a NotPowerOfTwo warning');
+n_pass=n_pass+1; fprintf('  T1.7 PASS: non-power-of-two M warned\n');
+
+%% ====================================================================
 %% BLOCK 2: saltelli_sample
 %% ====================================================================
 fprintf('\nBlock 2: saltelli_sample...\n');
 
 %T2.1: output dimensions
-[A, B] = saltelli_sample(200, 4, zeros(1,4), ones(1,4));
-assert(isequal(size(A),[200 4]) && isequal(size(B),[200 4]));
-n_pass=n_pass+1; fprintf('  T2.1 PASS: A and B are 200x4\n');
+[A, B] = saltelli_sample(256, 4, zeros(1,4), ones(1,4));
+assert(isequal(size(A),[256 4]) && isequal(size(B),[256 4]));
+n_pass=n_pass+1; fprintf('  T2.1 PASS: A and B are 256x4\n');
 
-%T2.2: A and B are statistically independent (low correlation)
+%T2.2: A and B are uncorrelated (the two halves of one scrambled net)
 r_max = max(abs(corr(A(:,1), B(:,1))));
 assert(r_max < 0.2, 'A and B appear correlated: max |corr| = %.3f', r_max);
-n_pass=n_pass+1; fprintf('  T2.2 PASS: A and B statistically independent (max|r|=%.3f)\n',r_max);
+n_pass=n_pass+1; fprintf('  T2.2 PASS: A and B uncorrelated (max|r|=%.3f)\n',r_max);
 
 %% ====================================================================
 %% BLOCK 3: sobol_jansen — linear model (analytical result)
@@ -185,7 +211,7 @@ n_pass=n_pass+1; fprintf('  T5.3 PASS: sigma(X1) = %.4f > 0 (nonlinear detected)
 %% ====================================================================
 %% SUMMARY
 %% ====================================================================
-n_total = 17;
+n_total = 20;
 fprintf('\n=== SUMMARY: %d/%d tests passed ===\n', n_pass, n_total);
 if n_pass == n_total
     fprintf('ALL TESTS PASSED.\n');

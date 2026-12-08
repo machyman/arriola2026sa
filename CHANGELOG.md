@@ -10,6 +10,15 @@ changes to these materials, and are preserved in the repository's Git history.
 
 ---
 
+## v1_35_0: scrambled Sobol' is the default sampler (2026-12-08)
+
+- **New:** `software/matlab/globalsa/sobol_sample.m`, the first M points of a scrambled Sobol' sequence on a box. It warns when M is not a power of two, and it never skips points.
+- **Changed:** `saltelli_sample.m` now scrambles its Sobol' sequence ('MatousekAffineOwen') and no longer skips the first 1024 points. Its help text says that the default is the scrambled path, as the code always had it.
+- **Changed:** the PRCC part of `run_global_sa_sir.m` and the Chapter 9 notebook draw scrambled Sobol' points (M = 512 and 256) in place of Latin hypercube samples. `lhs_sample.m` stays, as the alternative that the book's Section 9.2.3 compares.
+- **Checked:** the Chapter 9 notebook reproduces the comparison behind Exercise 9.2. On an output with one interaction, scrambled Sobol' is about 20 times more accurate than Latin hypercube sampling, and the two tie on the additive part. `test_globalsa.m` gains three tests for `sobol_sample` (20 in all).
+
+---
+
 ## Chapter 3 student guide (2026-12-08)
 
 - **New:** `students/ch03_student_guide.md`, one entry per Chapter 3 exercise, in nine parts that follow the Learning
