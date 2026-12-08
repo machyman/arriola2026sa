@@ -53,6 +53,7 @@ entry in class, please tell us how it went, through a [question or suggestion](h
 | Material | What it is |
 |---|---|
 | [The solutions manual](../docs/solutions_manual_v1_28_0.pdf) | A worked solution to every exercise (draft v1_28_0) |
+| [Chapter 3 student guide](../students/ch03_student_guide.md) | What students see for each exercise, and the next-turn report with its rubric |
 | [Chapter 3 open solutions](../students/ch03_open_solutions.md) | All ten Chapter 3 solutions, every number checked |
 | [The notebooks](../software/) | One Python notebook per chapter, for computing in class or as homework |
 

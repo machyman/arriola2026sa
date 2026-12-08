@@ -58,8 +58,10 @@ defaults:
   - scope: {path: "CHANGELOG.md", type: pages}
     values: {title: "Changelog", nav_exclude: false, nav_order: 7}
   # For students
+  - scope: {path: "students/ch03_student_guide.md", type: pages}
+    values: {title: "Chapter 3 student guide", parent: "For students", nav_exclude: false, nav_order: 1}
   - scope: {path: "students/ch03_open_solutions.md", type: pages}
-    values: {title: "Chapter 3 open solutions", parent: "For students", nav_exclude: false, nav_order: 1}
+    values: {title: "Chapter 3 open solutions", parent: "For students", nav_exclude: false, nav_order: 2}
   # Software
   - scope: {path: "software/matlab/core/README.md", type: pages}
     values: {parent: "Software", nav_exclude: false, nav_order: 1}

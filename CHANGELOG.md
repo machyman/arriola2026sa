@@ -10,6 +10,24 @@ changes to these materials, and are preserved in the repository's Git history.
 
 ---
 
+## Chapter 3 student guide (2026-12-08)
+
+- **New:** `students/ch03_student_guide.md`, one entry per Chapter 3 exercise, in nine parts that follow the Learning
+  Spiral of *Learning with AI*, Section 3.2: key idea, frame, commit and try, hints, your own check, the open
+  solution, reflect, next questions, and when to come back. It also covers:
+  - how to set up an AI study partner with the Study Partner Protocol;
+  - the next-turn report, with a self-check rubric;
+  - a worked next turn for Exercise 3.3.
+- **Checked:** 128 checks, 0 failures. They cover:
+  - the worked example's code, re-run against its table;
+  - every "own check";
+  - every phrase attributed to *Learning with AI* or the protocol;
+  - every book reference.
+- **Linked** from For students, the home page, For instructors, the sidebar, and the open solutions' header. The open
+  solutions are otherwise unchanged.
+
+---
+
 ## Website (2026-12-07)
 
 The repository is now also a website, machyman.github.io/arriola2026sa, built by GitHub Pages with the Just the

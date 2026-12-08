@@ -7,7 +7,8 @@ equation and table numbers are those of the book's PDF edition.
 **How to use these solutions.** They are open by design. Use each one after your own attempt and your own check,
 not before: write down a prediction or a method, make a real attempt, check it a second way without the solution,
 and only then compare. Note where your attempt differed from the solution and why. Then take the exercise one turn
-further with a question of your own. A student guide, in preparation, will set out these steps for every exercise.
+further with a question of your own. The [student guide](ch03_student_guide.md) sets out these steps for every
+exercise.
 
 **How the solutions were checked.** Every number in these solutions was recomputed independently, or checked
 against the book's text, before release: 102 checks, 0 failures. The 81 recomputations in

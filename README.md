@@ -20,8 +20,8 @@ and Engineering* series. It has not been submitted, is not under review, and has
 Everything here is public by design, solutions included. Start with whichever description fits you.
 
 - **Learning sensitivity analysis, on your own or in a course?** Start with [For students](students/). Work each
-  exercise yourself, check your work, and only then compare it with the open solution. The Chapter 3 solutions are
-  posted, with every number checked; the solutions manual covers every chapter.
+  exercise yourself, check your work, and only then compare it with the open solution. Chapter 3 has a student
+  guide and open solutions, with every number checked; the solutions manual covers every chapter.
 - **Want to run the examples?** Each chapter has a Python notebook that opens in Google Colab with one click, with
   nothing to install. See [Software](software/).
 - **Teaching from the book?** [For instructors](instructors/) describes the teacher's guide in preparation, shows
@@ -56,6 +56,7 @@ equations.
 | Material | What it is |
 |---|---|
 | [For students](students/) | How to use the open solutions so they teach rather than tell |
+| [Chapter 3 student guide](students/ch03_student_guide.md) | One entry per exercise, a tutor setup, and a worked next-turn report |
 | [Chapter 3 open solutions](students/ch03_open_solutions.md) | The chapter summary and all ten solutions, every number checked |
 
 ### For instructors
