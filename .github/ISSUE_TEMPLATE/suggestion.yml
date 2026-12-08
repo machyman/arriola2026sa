@@ -1,0 +1,25 @@
+name: Suggest an improvement
+description: An exercise, an example, a teaching idea, or a change to the website. Instructors trying a teacher's guide entry are especially welcome.
+title: "[Suggestion] "
+labels: ["suggestion"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: What does it concern?
+      placeholder: "e.g., Chapter 5, the sample teacher's guide entry, or the For students page"
+    validations:
+      required: false
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Your suggestion
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it would help (optional)
+      description: For a teacher's guide entry, did it help you find the next question while the discussion was still going?
+    validations:
+      required: false
