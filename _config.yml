@@ -1,0 +1,73 @@
+# GitHub Pages configuration for machyman.github.io/arriola2026sa.
+# Enable once: Settings > Pages > Source: "Deploy from a branch" > Branch: main > Folder: / (root). Save.
+# The site builds from README.md.
+#
+# Theme: Just the Docs, pinned to a release, for a sidebar and site search, as on
+# machyman.github.io/hyman2026learning. No page depends on the theme. If a build fails,
+# GitHub Pages keeps serving the last good site.
+title: Foundations of Sensitivity Analysis
+description: Companion materials for the book by Leon M. Arriola and James M. Hyman
+remote_theme: just-the-docs/just-the-docs@v0.12.0
+plugins:
+  - jekyll-remote-theme
+  - jekyll-include-cache
+  - jekyll-seo-tag
+  - jekyll-relative-links
+relative_links:
+  enabled: true
+  collections: true
+
+search_enabled: true
+heading_anchors: true
+back_to_top: true
+back_to_top_text: "Back to top"
+aux_links:
+  "Repository on GitHub":
+    - "https://github.com/machyman/arriola2026sa"
+footer_content: >-
+  Companion materials for <em>Foundations of Sensitivity Analysis</em> by Leon M. Arriola and
+  James M. Hyman. Repository materials are released under the MIT License.
+
+# Mathematics. Pages use GitHub's math syntax ($`...`$ inline, ```math blocks), which github.com
+# renders natively and kramdown leaves intact as code. _includes/head_custom.html loads KaTeX and
+# assets/js/render-math.js, which typesets those code elements in the browser.
+
+# Directory READMEs carry YAML front matter with a permalink, so each one is a page at its
+# directory URL. A file with front matter is a page unconditionally.
+exclude:
+  - LICENSE
+  - CITATION.cff
+
+# Sidebar. Every page is searchable; only the pages below appear in the sidebar. The first rule
+# hides everything and the later, more specific rules show the chosen pages.
+defaults:
+  - scope: {path: "", type: pages}
+    values: {nav_exclude: true}
+  - scope: {path: "README.md", type: pages}
+    values: {title: "Home", nav_exclude: false, nav_order: 1}
+  - scope: {path: "docs/README.md", type: pages}
+    values: {nav_exclude: false, nav_order: 2}
+  - scope: {path: "students/README.md", type: pages}
+    values: {nav_exclude: false, nav_order: 3}
+  - scope: {path: "instructors/README.md", type: pages}
+    values: {nav_exclude: false, nav_order: 4}
+  - scope: {path: "software/README.md", type: pages}
+    values: {nav_exclude: false, nav_order: 5}
+  - scope: {path: "ERRATA.md", type: pages}
+    values: {title: "Errata", nav_exclude: false, nav_order: 6}
+  - scope: {path: "CHANGELOG.md", type: pages}
+    values: {title: "Changelog", nav_exclude: false, nav_order: 7}
+  # For students
+  - scope: {path: "students/ch03_open_solutions.md", type: pages}
+    values: {title: "Chapter 3 open solutions", parent: "For students", nav_exclude: false, nav_order: 1}
+  # Software
+  - scope: {path: "software/matlab/core/README.md", type: pages}
+    values: {parent: "Software", nav_exclude: false, nav_order: 1}
+  - scope: {path: "software/matlab/fse/README.md", type: pages}
+    values: {parent: "Software", nav_exclude: false, nav_order: 2}
+  - scope: {path: "software/matlab/adjoint/README.md", type: pages}
+    values: {parent: "Software", nav_exclude: false, nav_order: 3}
+  - scope: {path: "software/matlab/globalsa/README.md", type: pages}
+    values: {parent: "Software", nav_exclude: false, nav_order: 4}
+  - scope: {path: "software/matlab/tests/README.md", type: pages}
+    values: {parent: "Software", nav_exclude: false, nav_order: 5}

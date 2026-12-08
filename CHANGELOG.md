@@ -10,6 +10,26 @@ changes to these materials, and are preserved in the repository's Git history.
 
 ---
 
+## Website (2026-12-07)
+
+The repository is now also a website, machyman.github.io/arriola2026sa, built by GitHub Pages with the Just the
+Docs theme. No notebook, library function or draft changed.
+
+- **Sections:** Home, The book, For students, For instructors, Software, Errata, Changelog, with site search.
+- **For students:** how to use an open solution; the Chapter 3 open solutions move from `docs/` to `students/`,
+  with their check script and its output (`students/checks/`).
+- **For instructors:** the teacher's guide in preparation, its four-part entry, and a sample entry.
+- **Software:** the notebook table and the notes on running and checking the notebooks move here from the README,
+  unchanged. Each MATLAB folder has an index page, so the book's printed path `software/matlab/core/` opens on the
+  website too.
+- **Mathematics:** the open solutions use GitHub's math syntax, which github.com renders and the website typesets
+  with KaTeX.
+- **Errata:** a page, and issue templates for corrections, questions and suggestions.
+- **Maintenance:** a monthly link check that opens an issue if a link breaks; `.gitattributes` keeps the PDF drafts
+  out of release archives.
+
+---
+
 ## v1_33_0 (2026-12-07)
 
 The notebooks and the MATLAB library move to manuscript v1_33_0. The drafts in `docs/` stay at v1_28_0 until the
