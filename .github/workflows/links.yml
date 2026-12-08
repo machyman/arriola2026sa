@@ -1,3 +1,4 @@
+# Monthly link check, as in machyman/hyman2026learning. On the first of each month, lychee checks
 # every link in the repository's Markdown files. If any link fails, the workflow opens an issue that
 # lists them. Run it by hand from the Actions tab ("Link check", then "Run workflow").
 # Sites that refuse automated visitors (403) or ask them to slow down (429) are counted as working,
