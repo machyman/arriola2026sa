@@ -19,8 +19,8 @@ function [S, info] = sensitivity_jacobian(model, p_nom, n_q, options)
 %       n_q    - number of QOIs (positive integer)
 %       options - (optional) struct with fields:
 %           .h_scale : step-size multiplier [default: 6e-6]
-%                      h_j = h_scale * |p_nom(j)|
-%           .h_min   : minimum absolute step size [default: 1e-12]
+%                      h_j = h_scale * max(|p_nom(j)|, h_min/h_scale)
+%           .h_min   : minimum absolute step size [default: 1e-10]
 %           .verbose : print progress if true [default: false]
 %
 %   Outputs:
@@ -40,9 +40,10 @@ function [S, info] = sensitivity_jacobian(model, p_nom, n_q, options)
 %
 %   Algorithm:
 %       Centered difference: dq/dp_j ≈ [q(p+h*e_j) - q(p-h*e_j)] / (2h).
-%       Step size: h_j = h_scale * max(|p_nom(j)|, h_min).
-%       Convergence check: compare against forward difference; flag if
-%       ratio deviates from 1 by more than 5%.
+%       Step size: h_j = h_scale * max(|p_nom(j)|, h_min/h_scale), as in the
+%       book's Section 3.6 template.
+%       Error indicator: |q(p+h) - 2q(p) + q(p-h)| / |q(p+h) - q(p-h)| for
+%       each parameter; a warning when it exceeds 0.1.
 %       Cost: 2*n_p + 1 model evaluations.
 %
 %   Reference: Arriola & Hyman, in preparation, Ch.3.  Step-size formula from
@@ -55,7 +56,7 @@ if nargin < 4 || isempty(options)
     options = struct();
 end
 h_scale = getfield_default(options, 'h_scale', 6e-6);
-h_min   = getfield_default(options, 'h_min',   1e-12);
+h_min   = getfield_default(options, 'h_min',   1e-10);
 verbose = getfield_default(options, 'verbose', false);
 
 %% --- Input validation --------------------------------------------------

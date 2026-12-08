@@ -5,7 +5,7 @@ Sensitivity*** by Leon M. Arriola and James M. Hyman. In preparation for submiss
 *Computational Science and Engineering* series. The book has not been submitted, is not under
 review, and has not been accepted for publication.
 
-These materials match manuscript version v1_28_0.
+The notebooks and the MATLAB library match manuscript version v1_33_0. The drafts in `docs/` are v1_28_0.
 
 ---
 
@@ -49,6 +49,16 @@ in the footer of every page, so review comments can cite it unambiguously.
 [`docs/solutions_manual_v1_28_0.pdf`](docs/solutions_manual_v1_28_0.pdf), with a worked solution to every
 exercise. It is written for self-study as much as for use as an instructor's key, and it carries the same
 version as the book draft.
+
+**Open solutions to Chapter 3**, [`docs/ch03_open_solutions.md`](docs/ch03_open_solutions.md), in Markdown,
+with every number checked against fresh computation or the book's text. The recomputations are in
+[`docs/checks/verify_ch03.py`](docs/checks/verify_ch03.py). Open solutions for the other chapters, a student
+guide and a teacher's guide will follow.
+
+Everything here is public by design, solutions included. The teacher's guide is written on the assumption
+that students may read every solution in it. It earns its place by helping a teacher decide what to ask
+next: what students should understand, what to ask before they calculate, what a plausible wrong answer
+reveals, and a follow-up that shows whether their understanding has changed.
 
 ---
 
@@ -127,9 +137,10 @@ book's Preface carries the full declaration and the verification that assistance
 
 ## License
 
-Code in this repository is released under the MIT License. The text of the book and of the
-solutions manual is not covered by that license; all rights in the text are reserved by the authors. The book is
-in preparation for submission to SIAM and no publishing agreement is in place.
+The code, the solutions and the guides in this repository are released under the MIT License (see
+[`LICENSE`](LICENSE)). The book's text is released under the same license from manuscript version v1_33_0 on,
+as that version's copyright page states; the v1_28_0 drafts posted here predate the change. The book is in
+preparation for submission to SIAM and no publishing agreement is in place.
 
 ---
 

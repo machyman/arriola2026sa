@@ -23,8 +23,9 @@ keywords:
   - uncertainty quantification
   - mathematical modeling
   - graduate textbook
-version: "v1_28_0"
-date-released: "2026-11-08"
+version: "v1_33_0"
+date-released: "2026-12-07"
+license: MIT
 repository-code: "https://github.com/machyman/arriola2026sa"
 abstract: >
   A graduate textbook developing sensitivity analysis as a mathematical

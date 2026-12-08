@@ -10,6 +10,40 @@ changes to these materials, and are preserved in the repository's Git history.
 
 ---
 
+## v1_33_0 (2026-12-07)
+
+The notebooks and the MATLAB library move to manuscript v1_33_0. The drafts in `docs/` stay at v1_28_0 until the
+next posted version.
+
+### Open by design
+- Everything in this repository is public, solutions included. A teacher's guide will follow, written on the
+  assumption that students may read every solution in it.
+- **Open solutions to Chapter 3**, `docs/ch03_open_solutions.md`: the chapter summary and the ten solutions from the
+  solutions manual, in Markdown. Every number was checked: 102 checks, 0 failures. The 81 recomputations are in
+  `docs/checks/verify_ch03.py` (Python and NumPy only), with their output in `docs/checks/verify_ch03.out`.
+
+### License
+- The code, the solutions and the guides are released under the MIT License. The book's text is released under
+  the same license from v1_33_0 on, as that version's copyright page states. `CITATION.cff` now states the license.
+
+### Notebooks
+- `ch04`: the 1%-of-peak check now finds the day the epidemic falls below 1% of its peak (about day 51) and checks
+  that it stays below; the S_tauR(60) value is kept as a regression check of the figure.
+- `ch06`: a book-reference comment updated to the current sentence.
+- `ch08`: the SIS model is written with the transmission rate c*beta, as in the chapter, with a check that the
+  split of c*beta into c and beta changes no index; a new check of kappa_2 at R0 = 3 with a 70-year lifespan.
+- `ch09`: paired-difference intervals for the three Sobol estimates of the SIR example in the convergence
+  discussion, each containing zero; a new cell finding the window in which tau_R leads c in |SI| (about days 43.9
+  to 50.7); book-reference comments updated.
+
+### MATLAB library
+- `sensitivity_jacobian.m`: the default `h_min` is now 1e-10, as in the book's Section 3.6 template and the Python
+  notebook (it was 1e-12). The header states the step rule the code uses, `h_scale*max(|p|, h_min/h_scale)`, and
+  describes the error indicator the code computes; it had described a forward-difference ratio check that the code
+  does not make. Only a parameter whose nominal value is near zero gets a different step.
+
+---
+
 ## v1_28_0 (2026-11-08)
 
 Extends v1_27_0 with methods treated in the books on uncertainty quantification, and gives the book a new subtitle.
