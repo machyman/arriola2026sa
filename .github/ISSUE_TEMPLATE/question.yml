@@ -1,0 +1,24 @@
+name: Ask a question
+description: Something in the book, the solutions or the code is unclear, or you want to know how to use it.
+title: "[Question] "
+labels: ["question"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where in the book or the repository?
+      placeholder: "e.g., Section 3.4, Exercise 9.2, or the Chapter 6 notebook"
+    validations:
+      required: false
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What you have tried or read so far (optional)
+    validations:
+      required: false
