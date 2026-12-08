@@ -1,0 +1,7 @@
+# Keep the PDF drafts out of source archives.
+#
+# GitHub builds release zipballs with `git archive`, which honors export-ignore, and Zenodo archives
+# that zipball. The DOI, to be minted at the final version, is for the companion materials: the
+# notebooks, the MATLAB library, the solutions and the guides. The drafts in docs/ stay on the
+# website and in the repository, but not in an archive.
+docs/*.pdf export-ignore
