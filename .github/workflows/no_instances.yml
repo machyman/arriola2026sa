@@ -1,0 +1,24 @@
+# Keep this term's assessment instances out of the public repository. On every push and pull request, the
+# guard first runs its self-test (planted instances must be flagged, allowed files must not), then scans the
+# repository. Everything else here is public by design; see tools/check_no_instances.py for what it flags.
+name: No held instances
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Self-test the guard
+        run: python3 tools/check_no_instances.py --selftest
+
+      - name: Scan the repository
+        run: python3 tools/check_no_instances.py
