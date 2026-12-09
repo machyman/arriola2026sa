@@ -10,6 +10,23 @@ changes to these materials, and are preserved in the repository's Git history.
 
 ---
 
+## Chapter 3 instructor guide (2026-12-08)
+
+- **New:** `instructors/ch03_instructor_guide.md`. Nine-part entries for the six core exercises (3.2, 3.3, 3.4, 3.5, 3.7, 3.8), triage lines for the other four, the next-turn rubric with a scored example, three oral-defense recipes, and the D3 tags, which are pending. It is public, and it holds recipes for test questions rather than the questions themselves.
+- **New:** `instructors/checks/ch03_recipes.py`, which draws valid instances of every recipe and rejects invalid ones, and `instructors/figs/ch03_ucurve.py` with its figure, the verified U-curve for Exercise 3.3.
+- **New:** `tools/check_no_instances.py` and the workflow `No held instances`. On every push it checks that no assessment instance for the current term has been committed, after a self-test on planted controls.
+- **Changed:** the instructors page describes the nine-part entry, links the guide, and states the property a correct plot in its sample entry must show. The README's instructors line says the guide is public and that instances stay with each instructor.
+- **Checked:** every number in the guide was recomputed, and the recipe self-test and a 300-seed sweep found no invalid instance passing and no valid instance misbehaving.
+
+---
+
+## v1_35_1: the gain from low-discrepancy sampling, in numbers (2026-12-08)
+
+- **Changed:** the Chapter 9 notebook's comparison cell now runs 1000 replicates. It reproduces the book's new Table 9.1: with 128 points, the root-mean-square error is 0.053 for independent sampling, 0.030 for Latin hypercube and 0.0015 for scrambled Sobol'. Matching scrambled Sobol' with independent sampling takes about 1300 times as many runs.
+- **Changed:** the Monte Carlo checks in the Chapter 3 notebook (Appendix F, correlated inputs) and the Chapter 9 notebook (the ANOVA example) draw 2^20 scrambled Sobol' points in place of 10^6 independent ones. The printed values are unchanged.
+
+---
+
 ## v1_35_0: scrambled Sobol' is the default sampler (2026-12-08)
 
 - **New:** `software/matlab/globalsa/sobol_sample.m`, the first M points of a scrambled Sobol' sequence on a box. It warns when M is not a power of two, and it never skips points.

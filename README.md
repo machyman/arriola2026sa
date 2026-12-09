@@ -24,8 +24,9 @@ Everything here is public by design, solutions included. Start with whichever de
   guide and open solutions, with every number checked; the solutions manual covers every chapter.
 - **Want to run the examples?** Each chapter has a Python notebook that opens in Google Colab with one click, with
   nothing to install. See [Software](software/).
-- **Teaching from the book?** [For instructors](instructors/) describes the teacher's guide in preparation, shows
-  a sample entry, and lists what you can use now.
+- **Teaching from the book?** [For instructors](instructors/) has the Chapter 3 instructor guide, public like
+  everything else here. Each term's test instances are made from its recipes and kept privately by the
+  instructor.
 - **Working in MATLAB?** The reference library is in [software/matlab/core](software/matlab/core/) and its sibling
   folders, with an automated test suite.
 - **Found an error?** [Errata](ERRATA.md) says how to report it.
@@ -63,7 +64,8 @@ equations.
 
 | Material | What it is |
 |---|---|
-| [For instructors](instructors/) | The teacher's guide in preparation, a sample entry, and what is available now |
+| [For instructors](instructors/) | The nine-part entry, a sample, and what is available now |
+| [Chapter 3 instructor guide](instructors/ch03_instructor_guide.md) | Entries for the six core exercises, the rubric with a scored example, and oral-defense recipes |
 
 ### Software
 
