@@ -109,13 +109,13 @@ Move any exercise between the lists to suit your course.
    three properties (slopes 2.00 and $`-1.00`$) and fails if any is lost.
 
    ![Centered-difference error against h for sin(p^2) at p* = 1.3, with a slope-2 branch on the right, a ragged rising branch on the left, and a minimum near 1e-6](figs/ch03_ucurve.png)
-8. **Variant recipe (certifies I6, stand-in).** Change the function and the point. Keep a smooth function and a
-   point where $`q`$ and $`q'''`$ are both well away from zero, and of similar size, so that (3.9) applies. A point
-   where $`q''' = 0`$ is not a variant: the right branch's slope changes from 2 to 4 and the optimum moves (for
-   $`\sin(p^2)`$, at $`p = 1.4747`$ the slope is 4.00 and the optimum is $`10^{-4}`$). A point where $`q = 0`$ is valid
-   but reserved for the next turn. Judge a student's optimum by the two branches, not the lowest point: in about
-   one valid instance in thirty, the lowest point of the ragged branch sits more than a decade and a half from
-   (3.9).
+8. **Variant recipe (certifies I6, stand-in).** Change the function and the point. Keep a smooth function with
+   $`q`$ and $`q'''`$ well away from zero, varying on the scale of $`p^*`$, as (3.9) assumes:
+   $`|q'''| \approx |q|/|p^*|^3`$, so that $`(3\varepsilon_{\text{mach}}|q|/|q'''|)^{1/3}`$ and (3.9) agree within
+   half a decade. A point where $`q''' = 0`$ is not a variant: the right branch's slope changes from 2 to 4 and the
+   optimum moves (at $`p = 1.4747`$, slope 4.00 and optimum $`10^{-4}`$). A point where $`q = 0`$ is reserved for the
+   next turn. Judge an instance, and a student's optimum, by the two fitted branches, not the lowest point, which
+   sat more than 1.5 decades from (3.9) in 34 of 1000 valid instances.
 9. **Triage.** Core; one class period, with the plot made live.
 
 ## Exercise 3.4
@@ -277,7 +277,7 @@ worked report on Exercise 3.3 scores 2 throughout.
 | What it showed | 1 | It reports the numbers but not why the first order is blind here |
 | Disclosure | 2 | Says what the tutor did and what the student did |
 
-Total 10 of 14. The fastest gain is part 7: the first-order estimate is zero because the two first-order effects
+Total 10 of 14. The fastest gain is in "What it showed": the first-order estimate is zero because the two first-order effects
 cancel, and the whole change is the interaction that local SA leaves out.
 
 ## Oral defense
@@ -289,8 +289,9 @@ instance, and what a passing answer contains. Make a fresh instance for each stu
 - *Changes:* the function, the point, the precision (double or single) and the method (forward or centered).
 - *Stays:* a smooth function and a stated precision.
 - *Invalid:* a point where the truncation term vanishes ($`q'' = 0`$ for a forward difference, $`q''' = 0`$ for a
-  centered one), since the balance no longer sets the step; or one where that term and $`q`$ differ so much in size
-  that (3.8) or (3.9) no longer applies.
+  centered one), since the balance no longer sets the step; or one where $`q`$ does not vary on the scale of $`p^*`$.
+  Equations (3.8) and (3.9) assume it does, $`|q''| \approx |q|/|p^*|^2`$ and $`|q'''| \approx |q|/|p^*|^3`$; accept
+  an instance when the balance step of Section 3.3 and the printed rule agree within half a decade.
 - *A passing answer* names both errors, gives the step from equation (3.8) or (3.9) at the right precision, and
   says how to check it: move $`h`$ a decade each way and compare.
 

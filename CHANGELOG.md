@@ -10,6 +10,15 @@ changes to these materials, and are preserved in the repository's Git history.
 
 ---
 
+## Chapter 3 instructor guide, revised (2026-12-08)
+
+- **Changed:** `instructors/ch03_instructor_guide.md`. The step-size recipes (Exercise 3.3 and oral-defense recipe A) now state the assumption behind equations (3.8) and (3.9), as Section 3.3 of the book gives it: the output varies on the scale of the parameter, $`|q'''| \approx |q|/|p^*|^3`$. The rubric example names the criterion "What it showed".
+- **Changed:** `instructors/checks/ch03_recipes.py`. The forward-difference balance now follows the book ($`\sqrt{2\varepsilon|q|/|q''|}`$), and step-size instances are drawn with $`p^*`$ between 1.0 and 1.8.
+- **Added:** `.github/workflows/no_instances.yml`, the workflow the entry below describes; it was missing from the first upload.
+- **Added:** the two notebooks the v1_35_1 entry below describes (Chapter 3 and Chapter 9); they were missing from the first upload.
+
+---
+
 ## Chapter 3 instructor guide (2026-12-08)
 
 - **New:** `instructors/ch03_instructor_guide.md`. Nine-part entries for the six core exercises (3.2, 3.3, 3.4, 3.5, 3.7, 3.8), triage lines for the other four, the next-turn rubric with a scored example, three oral-defense recipes, and the D3 tags, which are pending. It is public, and it holds recipes for test questions rather than the questions themselves.

@@ -99,7 +99,7 @@ def ex32_behaves(x):
 def ex33_draw(rng):
     while True:
         x = {'family': rng.choice(['sin', 'gauss']), 'a': round(rng.uniform(0.5, 1.5), 2),
-             'p': round(rng.uniform(0.6, 1.8), 2)}
+             'p': round(rng.uniform(1.0, 1.8), 2)}
         if ex33_valid(x)[0]:
             return x
 
@@ -111,16 +111,19 @@ def ex33_valid(x):
     if abs(d3(x['p'])) < 0.5:
         return False, "q''' is near zero: the right branch's slope changes from 2 to 4"
     if abs(math.log10(balance_step(x, 'centered', EPS64) / (EPS64 ** (1 / 3) * max(abs(x['p']), 1.0)))) > 0.5:
-        return False, "|q| and |q'''| differ so much that equation (3.9) no longer applies"
+        return False, "q does not vary on the scale of p*, as (3.9) assumes (|q'''| about |q|/|p*|^3)"
     return True, ''
 
 
 def balance_step(x, method, eps):
-    """The step that balances truncation against rounding eps*|q|: (3.8) and (3.9) before rounding off."""
+    """The step that balances truncation, (h/2)|q''| or (h^2/6)|q'''|, against rounding eps*|q|/h, as in Section
+    3.3 of the book. Equations (3.8) and (3.9) replace the length scale this sets with |p*|, which assumes that q
+    varies on the scale of p*: |q''| about |q|/|p*|^2 and |q'''| about |q|/|p*|^3. A recipe accepts an instance when
+    this step and the printed rule agree within half a decade."""
     q, _, d2, d3 = family(x['family'], x['a'])
     p = x['p']
     if method == 'forward':
-        return 2 * math.sqrt(eps * abs(q(p)) / abs(d2(p)))
+        return math.sqrt(2 * eps * abs(q(p)) / abs(d2(p)))
     return (3 * eps * abs(q(p)) / abs(d3(p))) ** (1 / 3)
 
 
@@ -273,7 +276,7 @@ def ex38_behaves(x):
 def oralA_draw(rng):
     while True:
         x = {'family': rng.choice(['sin', 'gauss']), 'a': round(rng.uniform(0.5, 1.5), 2),
-             'p': round(rng.uniform(0.6, 1.8), 2), 'precision': rng.choice(['double', 'single']),
+             'p': round(rng.uniform(1.0, 1.8), 2), 'precision': rng.choice(['double', 'single']),
              'method': rng.choice(['forward', 'centered'])}
         if oralA_valid(x)[0]:
             return x
@@ -286,7 +289,8 @@ def oralA_valid(x):
         return False, 'the truncation term vanishes at this point'
     eps = EPS64 if x['precision'] == 'double' else EPS32
     if abs(math.log10(balance_step(x, x['method'], eps) / oralA_answer(x)['formula step'])) > 0.5:
-        return False, 'the function values and the truncation term differ so much that the formula no longer applies'
+        return False, ("q does not vary on the scale of p*, as (3.8) and (3.9) assume "
+                       "(|q''| about |q|/|p*|^2, |q'''| about |q|/|p*|^3)")
     return True, ''
 
 
